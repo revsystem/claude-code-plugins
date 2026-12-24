@@ -2,7 +2,7 @@
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugins-blue)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.0.11-orange.svg)](.claude-plugin/marketplace.json)
+[![Version](https://img.shields.io/badge/version-0.0.12-orange.svg)](.claude-plugin/marketplace.json)
 
 技術記事レビューとTerraformコードレビューを提供するClaude Code Pluginsです。文章校正、AWS公式ドキュメント検証、Terraformコードレビューを組み合わせ、高品質な技術文書とインフラの作成をサポートします。
 
@@ -161,7 +161,7 @@ cd claude-code-plugins
 ```
 
 ```bash
-# レビューレベルの指定 (strict/normal/quick)
+# 報告する優先度の指定 (quick: 高のみ / normal: 高と中、既定 / strict: 低も含む)
 /terraform-code-reviewer --level strict
 ```
 
@@ -200,27 +200,23 @@ cd claude-code-plugins
 #### terraform-code-reviewer の出力例
 
 ```text
-## 高優先度
+このまま適用しないでください。テーブルのリソース名の変更に moved ブロックが無く、稼働中のテーブルが作り直されます。
 
-### main.tf:12 セキュリティグループがSSHを0.0.0.0/0に開放
+## 高
 
-現在のコード:
-  cidr_blocks = ["0.0.0.0/0"]
-修正後:
-  cidr_blocks = [var.admin_cidr]
-理由: SSHポートの全開放は侵入リスクが高い。接続元を管理用CIDRに限定する。
-参照: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
+### data.tf:29 リソース名の変更でテーブルが作り直される（今回の変更）
 
-## 中優先度
-
-### main.tf:34 インスタンスタイプの見直し
-
-現在のコード:
-  instance_type = "t3.large"
-修正後:
-  instance_type = "t3.medium"
-理由: ワークロードに対して過剰なサイズ。月額コスト約30%削減が見込める。
-参照: https://docs.aws.amazon.com/ec2/latest/instancetypes/gp.html
+理由: Terraform は旧アドレスの削除と新アドレスの作成として扱うため、データが失われる。
+修正:
+  # 現在
+  resource "aws_dynamodb_table" "session_store" { ... }
+  # 修正後（追加）
+  moved {
+    from = aws_dynamodb_table.sessions
+    to   = aws_dynamodb_table.session_store
+  }
+適用時の影響: moved があれば state のアドレスが変わるだけで、置き換えは起きない。
+参照: 未確認
 ```
 
 ## アーキテクチャ
@@ -255,6 +251,8 @@ claude-code-plugins/
 ## 設定
 
 ### レビューレベル
+
+document-reviewer のレベルは次のとおりです。terraform-code-reviewer では報告する優先度の下限を表し、quick は高のみ、normal（既定）は高と中、strict は低も含めて報告します。
 
 - **strict**: 最も厳格なレビュー（本格的な公開前）
 - **normal**: 標準的なレビュー（日常的な使用）

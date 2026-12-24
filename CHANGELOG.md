@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.12] - 2026-12-23
+
+### Changed
+- **terraform-code-reviewer: keep only what changes the review**: Removed the four-perspective checklist and the generic "do not flag" items. On a sample configuration with planted problems, Sonnet without any guidance already covered those perspectives and invented nothing about the settings that were already correct. The agent now holds only what the model does not do by itself: the review scope and options, the ban on running `terraform`, where to verify claims, and the report format.
+- **terraform-code-reviewer: report the impact of applying each fix**: Every finding now states whether the fix replaces, deletes, or interrupts existing resources, and whether the problem comes from the current change or already existed.
+- **terraform-code-reviewer: verification sources**: Provider behavior is checked against the provider documentation on GitHub, because `aws-knowledge-mcp-server` does not cover it. Only pages that were actually opened may be cited.
+- **terraform-code-reviewer: `--level` now has a defined meaning**: `quick` reports high priority only, `normal` (default) high and medium, `strict` everything. Low-priority findings are therefore no longer reported by default.
+
+### Fixed
+- **terraform-code-reviewer agent tools**: Denied `NotebookEdit` and `Agent` in addition to `Write` and `Edit`, so the reviewer cannot edit notebooks or delegate the review again.
+- **terraform-code-reviewer command**: Removed the unsupported `tools` frontmatter field (it listed `Write` and `Edit` but had no effect), added `argument-hint`, and passed the arguments to the agent explicitly.
+- **README output example**: Replaced the example that called an instance oversized without usage data.
+
 ## [0.0.11] - 2026-07-26
 
 ### Removed
@@ -121,6 +134,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - aws-documentation-mcp-server for official AWS documentation access
 - Initial project structure and documentation
 
+[0.0.12]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.11...v0.0.12
 [0.0.11]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.10...v0.0.11
 [0.0.10]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.9...v0.0.10
 [0.0.9]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.8...v0.0.9

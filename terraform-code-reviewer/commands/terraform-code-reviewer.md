@@ -1,67 +1,29 @@
 ---
 name: terraform-code-reviewer
-description: Terraformコードの包括的レビューを実行するコマンド。セキュリティ、ベストプラクティス、パフォーマンス、コスト最適化を総合的に評価し、実用的な改善提案を提供。
-tools: Read, Write, Edit
-model: inherit
+description: Terraform コードをレビューし、優先度別の指摘と修正案、適用時の影響を返すコマンド。
+argument-hint: "[--file <path>] [--focus security|cost|performance|best-practices] [--level strict|normal|quick] [補足の依頼]"
 ---
 
-# Terraform コード包括レビューコマンド
+# Terraform コードレビューコマンド
 
-このコマンドは、`terraform-code-reviewer-agent` にレビューを委任し、Terraformコードの包括的なレビュー結果を提供します。
+`terraform-code-reviewer-agent` に次の引数をそのまま渡してレビューを委任し、返ってきた指摘を省略や要約をせずに利用者へ示す。ファイルの修正は、利用者が求めるまで行わない。
+
+引数: $ARGUMENTS
 
 ## 使用方法
 
-### 基本的な使用方法
-
 ```bash
+# 全体をレビューする
 /terraform-code-reviewer
-```
-Terraformコード全体を包括的にレビューします。
 
-### 特定のファイルをレビュー
-
-```bash
+# ファイルを指定する
 /terraform-code-reviewer --file main.tf
-```
-指定したTerraformファイルのみを重点的にレビューします。
 
-### 特定の観点でレビュー
-
-```bash
+# 観点を絞る（security / cost / performance / best-practices）
 /terraform-code-reviewer --focus security
-```
-セキュリティに特化したレビューを実行します（security/cost/performance/best-practices）。
 
-### レビューレベルの指定
-
-```bash
+# 報告する優先度を変える（quick: 高のみ / normal: 高と中、既定 / strict: 低も含む）
 /terraform-code-reviewer --level strict
 ```
-より厳格なレビューを実行します（strict/normal/quick）。
 
-## 出力例
-
-指摘は優先度（高/中/低）でグルーピングされ、各指摘にファイル・行、問題の概要、現在のコードと修正後のコード例、修正理由、参照した公式ドキュメントのURLが含まれます。
-
-```text
-## 高優先度
-
-### main.tf:12 セキュリティグループがSSHを0.0.0.0/0に開放
-
-現在のコード:
-  cidr_blocks = ["0.0.0.0/0"]
-修正後:
-  cidr_blocks = [var.admin_cidr]
-理由: SSHポートの全開放は侵入リスクが高い。接続元を管理用CIDRに限定する。
-参照: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
-```
-
-## エージェント連携
-
-### terraform-code-reviewer-agent
-
-- 担当: Terraformコードの詳細分析と改善提案
-- 対象: セキュリティ、ベストプラクティス、パフォーマンス、コスト最適化
-- 出力: 優先度別（高/中/低）のフィードバックと具体的なコード修正提案
-
-チェック観点、指摘しない項目、レポート形式の詳細は agent 側で定義されています。
+引数の扱い、確認の方法、レポート形式は agent 側で定義している。
