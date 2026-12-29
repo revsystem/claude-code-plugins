@@ -2,7 +2,7 @@
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugins-blue)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.0.12-orange.svg)](.claude-plugin/marketplace.json)
+[![Version](https://img.shields.io/badge/version-0.0.13-orange.svg)](.claude-plugin/marketplace.json)
 
 技術記事レビューとTerraformコードレビューを提供するClaude Code Pluginsです。文章校正、AWS公式ドキュメント検証、Terraformコードレビューを組み合わせ、高品質な技術文書とインフラの作成をサポートします。
 
@@ -24,27 +24,27 @@
 
 #### Githubマーケットプレイスを追加する場合
 
-1. **Githubリポジトリにあるマーケットプレイスを追加する**
+1. Githubリポジトリにあるマーケットプレイスを追加する
 
 ```bash
 /plugin marketplace add revsystem/claude-code-plugins
 ```
 
-2. **プラグインをインストールする**
+2. プラグインをインストールする
 
-**技術記事レビュープラグイン**
+技術記事レビュープラグイン
 
 ```bash
 /plugin install document-reviewer@document-and-code-reviewer
 ```
 
-**Terraformコードレビュープラグイン**
+Terraformコードレビュープラグイン
 
 ```bash
 /plugin install terraform-code-reviewer@document-and-code-reviewer
 ```
 
-3. **プラグインを有効化する**
+3. プラグインを有効化する
 
 ```bash
 /plugin enable
@@ -89,34 +89,34 @@
 
 #### ローカルマーケットプレイスを追加する場合
 
-1. **リポジトリをクローンする**
+1. リポジトリをクローンする
 
 ```bash
 git clone https://github.com/revsystem/claude-code-plugins.git
 cd claude-code-plugins
 ```
 
-2. **ローカルマーケットプレイスとして追加**
+2. ローカルマーケットプレイスとして追加
 
 ```bash
 /plugin marketplace add ./claude-code-plugins
 ```
 
-3. **プラグインをインストール**
+3. プラグインをインストール
 
-**技術記事レビュープラグイン**
+技術記事レビュープラグイン
 
 ```bash
 /plugin install document-reviewer@document-and-code-reviewer
 ```
 
-**Terraformコードレビュープラグイン**
+Terraformコードレビュープラグイン
 
 ```bash
 /plugin install terraform-code-reviewer@document-and-code-reviewer
 ```
 
-4. **プラグインを有効化する**
+4. プラグインを有効化する
 
 前述の、Githubマーケットプレイスを追加する場合の手順を参照してください。
 
@@ -132,13 +132,8 @@ cd claude-code-plugins
 ```
 
 ```bash
-# 特定のセクションをレビュー
-/document-reviewer --section "設定手順" @your_article.md
-```
-
-```bash
-# レビューレベルの指定 (strict/normal/quick)
-/document-reviewer --level strict @your_article.md
+# 見てほしい範囲や観点を文章で添える
+/document-reviewer @your_article.md 「設定手順」の節だけ見て
 ```
 
 ### 2. terraform-code-reviewer - Terraformコードレビュー
@@ -177,24 +172,27 @@ cd claude-code-plugins
 #### document-reviewer の出力例
 
 ```text
-📊 レビュー結果サマリー
-- 重大な問題: 3件
-- 推奨修正: 7件
-- 追加提案: 4件
-- 総合評価: B+ (良好、一部改善推奨)
+このままの公開は勧めません。SQS の上限値が古く、Lambda のメモリの値が2か所で食い違っています。
 
-🔴 重大な問題
-❌ **技術的誤り**: API エンドポイントの記述が不正確
-- 現在の記載: "https://api.example.com/v1"
-- 正しい情報: "https://api.example.com/v2"
-- 参照先: https://docs.aws.amazon.com/...
-- 修正理由: 古いバージョンのAPIを使用しているため
+著者への質問
+1. Lambda のメモリの当初の値は、512 MB と 256 MB のどちらですか（21行、57行）。
 
-🟡 推奨修正
-⚠️ **表現の改善**: より読みやすい文章への修正
-- 現在の表現: "この機能を使用することにより..."
-- 推奨表現: "この機能を使うと..."
-- 改善理由: より簡潔で理解しやすい表現
+## 高
+
+### article.md:31 SQS のメッセージの最大サイズが古い
+
+現在の文: SQS のメッセージの最大サイズは 256 KB なので、画像そのものではなく S3 のオブジェクトキーを送ります。
+修正案: SQS のメッセージの最大サイズは 1 MiB です。5 MB の画像は入らないので、画像そのものではなく S3 のオブジェクトキーを送ります。
+理由: 2025年8月に 1 MiB へ引き上げられた。
+参照: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html
+
+## 中
+
+### article.md:23 比喩でキューの役割が分からない
+
+現在の文: キューは単なるバッファではありません。システムの心臓です。キューを挟むことで、（略）結合をほどくことができます。
+修正案: キューを挟むことで、アップロード処理とサムネイル生成を切り離せます。
+理由: 「心臓」が何の役割を指すのか決まらず、伝えたい内容は最後の文で足りる。
 ```
 
 #### terraform-code-reviewer の出力例
@@ -252,11 +250,11 @@ claude-code-plugins/
 
 ### レビューレベル
 
-document-reviewer のレベルは次のとおりです。terraform-code-reviewer では報告する優先度の下限を表し、quick は高のみ、normal（既定）は高と中、strict は低も含めて報告します。
+terraform-code-reviewer の `--level` は、報告する優先度の下限を表します。document-reviewer にオプションは無く、すべての優先度を報告します。
 
-- **strict**: 最も厳格なレビュー（本格的な公開前）
-- **normal**: 標準的なレビュー（日常的な使用）
-- **quick**: 簡易レビュー（素早い確認）
+- quick: 高だけを報告する
+- normal（既定）: 高と中を報告する
+- strict: 低も含めて報告する
 
 ### カスタマイズ
 
@@ -266,6 +264,13 @@ document-reviewer のレベルは次のとおりです。terraform-code-reviewer
 - `agents/official-document-checker.md`: 技術検証ルールの調整
 - `agents/terraform-code-reviewer.md`: Terraformコードレビュールールの調整
 - `agents/resources/terminology-standards.md`: 用語規約の調整
+
+## 参考にした資料
+
+document-reviewer の校正の観点は、次の2つの資料の考え方を参考にして書いています。文面は転載していません。
+
+- [coji/natural-japanese](https://github.com/coji/natural-japanese)（MIT License）
+- [認知リズムを生むための日本語ライティング規範](https://gist.github.com/k16shikano/eb2929f13ed19c97188393d297be8432)（k16shikano）
 
 ## ライセンス
 

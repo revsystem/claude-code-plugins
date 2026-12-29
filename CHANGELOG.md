@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13] - 2026-12-29
+
+### Changed
+- **document-reviewer: keep only what changes the review**: Removed the emoji templates, the letter grade, the step-by-step processes, and the proofreading checklists. On a sample article with planted problems, a current model without any guidance already found most of them. The agents now hold what the model does not do reliably by itself.
+- **document-reviewer: suggested rewrites stay within the article**: A rewrite may no longer add facts, opinions, or advice that the author did not write, or change how certain a statement is. Missing information becomes a question to the author.
+- **document-reviewer: new proofreading points**: Vague metaphors and literal translations, sentences that talk about the article instead of its subject, negations of things nobody said, questions and promises left unanswered, and measurements without conditions. The ideas come from coji/natural-japanese and k16shikano's writing guideline, credited in the README.
+- **document-reviewer: the 50-character sentence limit is gone**: Splitting by length alone tended to drop conditions.
+- **Terminology standards**: Reduced to the choices that official spellings do not settle. Removed "Invoke API", which is not an Amazon Bedrock API name.
+
+### Removed
+- **document-reviewer: `--level` and `--section`**: The options were only text for the model to interpret, so their effect was not deterministic. The review now reports every priority. To narrow the review, describe the scope in plain words after the file name.
+
+### Fixed
+- **document-reviewer command**: Referred to `article-reviewer-agent`, which does not exist; the agent is `qiita-article-reviewer-agent`. Removed the unsupported `tools` frontmatter field and passed the arguments through explicitly.
+- **Terminology standards path**: The agent looked for the file relative to the article's directory and had to search for it. It now uses `${CLAUDE_PLUGIN_ROOT}`.
+- **official-document-checker agent tools**: Denied `NotebookEdit` and `Agent` in addition to `Write` and `Edit`.
+- **document-reviewer MCP config**: Removed `autoApprove`, which is not in the Claude Code MCP documentation.
+
 ## [0.0.12] - 2026-12-23
 
 ### Changed
@@ -134,6 +152,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - aws-documentation-mcp-server for official AWS documentation access
 - Initial project structure and documentation
 
+[0.0.13]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.12...v0.0.13
 [0.0.12]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.11...v0.0.12
 [0.0.11]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.10...v0.0.11
 [0.0.10]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.9...v0.0.10
