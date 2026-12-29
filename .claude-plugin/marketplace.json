@@ -33,7 +33,7 @@
       "name": "terraform-code-reviewer",
       "source": "./terraform-code-reviewer",
       "description": "Review Terraform code.",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "license": "MIT",
       "author": {
         "name": "@revsystem",
@@ -55,6 +55,6 @@
   ],
   "metadata": {
     "description": "Provide plugins for reviewing documents and code with AWS integration.",
-    "version": "0.0.13"
+    "version": "0.0.14"
   }
 }

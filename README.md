@@ -2,7 +2,7 @@
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugins-blue)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.0.13-orange.svg)](.claude-plugin/marketplace.json)
+[![Version](https://img.shields.io/badge/version-0.0.14-orange.svg)](.claude-plugin/marketplace.json)
 
 技術記事レビューとTerraformコードレビューを提供するClaude Code Pluginsです。文章校正、AWS公式ドキュメント検証、Terraformコードレビューを組み合わせ、高品質な技術文書とインフラの作成をサポートします。
 
@@ -138,33 +138,15 @@ Terraformコードレビュープラグイン
 
 ### 2. terraform-code-reviewer - Terraformコードレビュー
 
-#### 基本的な使用方法
-
 ```bash
 # Terraformコード全体をレビュー
 /terraform-code-reviewer
 ```
 
-```bash
-# 特定のファイルをレビュー
-/terraform-code-reviewer --file main.tf
-```
+対象や気にしている点は、オプションではなく言葉で伝えます。
 
 ```bash
-# 特定の観点でレビュー (security/cost/performance/best-practices)
-/terraform-code-reviewer --focus security
-```
-
-```bash
-# 報告する優先度の指定 (quick: 高のみ / normal: 高と中、既定 / strict: 低も含む)
-/terraform-code-reviewer --level strict
-```
-
-レビューの目的や観点を指定することで、より詳細なレビューが得られます。
-
-```bash
-# レビュー対象のファイルを指定
-/terraform-code-reviewer --level strict Terraformのコードをレビューして。ALBのセキュリティレベルを向上させたい。
+/terraform-code-reviewer main.tf をレビューして。ALBのセキュリティレベルを向上させたい。
 ```
 
 ### 出力例
@@ -247,14 +229,6 @@ claude-code-plugins/
 > MCP サーバーの重複（`aws-knowledge-mcp-server`）は Claude Code の自動重複排除機能により、ランタイムで1インスタンスのみ起動されます。各プラグインの自己完結性を優先し、意図的に重複を許容しています。
 
 ## 設定
-
-### レビューレベル
-
-terraform-code-reviewer の `--level` は、報告する優先度の下限を表します。document-reviewer にオプションは無く、すべての優先度を報告します。
-
-- quick: 高だけを報告する
-- normal（既定）: 高と中を報告する
-- strict: 低も含めて報告する
 
 ### カスタマイズ
 
