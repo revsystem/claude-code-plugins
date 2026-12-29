@@ -143,33 +143,15 @@ cd claude-code-plugins
 
 ### 2. terraform-code-reviewer - Terraformコードレビュー
 
-#### 基本的な使用方法
-
 ```bash
 # Terraformコード全体をレビュー
 /terraform-code-reviewer
 ```
 
-```bash
-# 特定のファイルをレビュー
-/terraform-code-reviewer --file main.tf
-```
+対象や気にしている点は、オプションではなく言葉で伝えます。
 
 ```bash
-# 特定の観点でレビュー (security/cost/performance/best-practices)
-/terraform-code-reviewer --focus security
-```
-
-```bash
-# 報告する優先度の指定 (quick: 高のみ / normal: 高と中、既定 / strict: 低も含む)
-/terraform-code-reviewer --level strict
-```
-
-レビューの目的や観点を指定することで、より詳細なレビューが得られます。
-
-```bash
-# レビュー対象のファイルを指定
-/terraform-code-reviewer --level strict Terraformのコードをレビューして。ALBのセキュリティレベルを向上させたい。
+/terraform-code-reviewer main.tf をレビューして。ALBのセキュリティレベルを向上させたい。
 ```
 
 ### 出力例
@@ -249,14 +231,6 @@ claude-code-plugins/
 > MCP サーバーの重複（`aws-knowledge-mcp-server`）は Claude Code の自動重複排除機能により、ランタイムで1インスタンスのみ起動されます。各プラグインの自己完結性を優先し、意図的に重複を許容しています。
 
 ## 設定
-
-### レビューレベル
-
-document-reviewer のレベルは次のとおりです。terraform-code-reviewer では報告する優先度の下限を表し、quick は高のみ、normal（既定）は高と中、strict は低も含めて報告します。
-
-- **strict**: 最も厳格なレビュー（本格的な公開前）
-- **normal**: 標準的なレビュー（日常的な使用）
-- **quick**: 簡易レビュー（素早い確認）
 
 ### カスタマイズ
 

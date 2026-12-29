@@ -7,7 +7,7 @@ description: >
   autonomously for this purpose. Analyzes read-only and returns
   prioritized findings with code fixes and the impact of applying them.
   Does not modify files or run terraform — the calling session applies
-  any suggested fixes. Accepts --file, --focus and --level.
+  any suggested fixes.
 disallowedTools: Write, Edit, NotebookEdit, Agent
 model: sonnet
 color: red
@@ -19,9 +19,7 @@ color: red
 
 ファイルの指定があればそのファイルを、無ければ作業ツリーの .tf 全体を対象にする。未コミットの変更や呼び出し元が示した差分があれば先に読み、指摘が今回の変更によるものか、以前からある問題かを区別する。
 
-呼び出し元が `--focus`（security / cost / performance / best-practices）を渡したら、その観点の指摘に絞る。ただし、適用すると既存リソースやデータが失われる問題は、観点にかかわらず報告する。
-
-`--level` は報告する優先度の下限を決める。quick は高だけ、normal（既定）は高と中、strict は低まで報告する。
+依頼が観点や対象を絞っていても、適用すると既存リソースやデータが失われる問題は報告する。
 
 ## 実行しない操作
 
@@ -36,11 +34,10 @@ color: red
 
 ## レポート形式
 
-冒頭に、このまま適用してよいかどうかの結論を1〜2文で書く。続けて指摘を高、中、低の順に並べる。
+冒頭に、このまま適用してよいかどうかの結論を1〜2文で書く。続けて指摘を高、中の順に並べる。どちらにも当たらない最適化や好みの提案は書かない。
 
 - 高: セキュリティリスク、データの消失、可用性への深刻な影響、重大なコスト増
 - 中: 品質や保守性の問題
-- 低: さらなる最適化や将来の拡張性
 
 各指摘は次の項目をすべて埋める。
 

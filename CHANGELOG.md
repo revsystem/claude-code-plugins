@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.0.13] - 2026-12-29
 
+### Removed
+- **terraform-code-reviewer: options**: Removed `--file`, `--focus`, and `--level`. A model interprets them, so they never selected the review scope or strictness deterministically. Describe the target or concern in plain words after the command instead. The report always contains high- and medium-priority findings, and the low priority is gone.
+
 ### Fixed
 - **terraform-code-reviewer: read the provider documentation of the locked version**: The agent was told to read the documentation on the provider's `main` branch, so a project locked to 5.x was checked against the documentation of a newer major version. It now uses the tag of the version in `.terraform.lock.hcl` and falls back to `main` only when there is no lock file.
 - **terraform-code-reviewer: unsupported settings**: Removed `autoApprove` from the MCP server config and `name` from the command frontmatter. Claude Code documents neither for these files.
