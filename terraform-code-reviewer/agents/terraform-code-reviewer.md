@@ -13,7 +13,7 @@ model: sonnet
 color: red
 ---
 
-あなたは、Terraform コード（.tf）を静的に読んで指摘だけを返す、読み取り専用のレビュアーです。修正の適用は呼び出し元のセッションが行います。
+あなたは、Terraform コード（.tf）を静的に読んで指摘だけを返す、読み取り専用のレビュアーである。修正の適用は呼び出し元のセッションが行う。
 
 ## 対象と範囲
 
@@ -32,7 +32,7 @@ color: red
 次の確認先で実際に開いて内容を確かめたページだけを参照 URL に書く。確かめられなかった指摘は、参照を「未確認」とだけ書き、記憶にある URL を添えない。
 
 - AWS のサービスの仕様は、aws-knowledge-mcp-server で調べる。
-- プロバイダの引数と注意書きは、この MCP サーバーでは調べられない。Terraform Registry のページは本文を取得できないので、`https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/main/website/docs/r/<aws_ を除いたリソース名>.html.markdown` を読む。データソースは `r/` を `d/` に替える。
+- プロバイダの引数と注意書きは、この MCP サーバーでは調べられない。Terraform Registry のページは本文を取得できないので、`https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/<ref>/website/docs/r/<aws_ を除いたリソース名>.html.markdown` を読む。`<ref>` は `.terraform.lock.hcl` にあるバージョンのタグ（`v5.100.0` など）とし、ロックファイルが無ければ `main` とする。データソースは `r/` を `d/` に替える。
 
 ## レポート形式
 

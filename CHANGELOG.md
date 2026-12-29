@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13] - 2026-12-29
+
+### Fixed
+- **terraform-code-reviewer: read the provider documentation of the locked version**: The agent was told to read the documentation on the provider's `main` branch, so a project locked to 5.x was checked against the documentation of a newer major version. It now uses the tag of the version in `.terraform.lock.hcl` and falls back to `main` only when there is no lock file.
+- **terraform-code-reviewer: unsupported settings**: Removed `autoApprove` from the MCP server config and `name` from the command frontmatter. Claude Code documents neither for these files.
+
 ## [0.0.12] - 2026-12-23
 
 ### Changed
@@ -134,6 +140,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - aws-documentation-mcp-server for official AWS documentation access
 - Initial project structure and documentation
 
+[0.0.13]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.12...v0.0.13
 [0.0.12]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.11...v0.0.12
 [0.0.11]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.10...v0.0.11
 [0.0.10]: https://github.com/revsystem/claude-code-plugins/compare/v0.0.9...v0.0.10

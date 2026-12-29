@@ -1,5 +1,4 @@
 ---
-name: terraform-code-reviewer
 description: Terraform コードをレビューし、優先度別の指摘と修正案、適用時の影響を返すコマンド。
 argument-hint: "[--file <path>] [--focus security|cost|performance|best-practices] [--level strict|normal|quick] [補足の依頼]"
 ---
